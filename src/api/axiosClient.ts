@@ -1,0 +1,35 @@
+import axios from "axios";
+import { getLocalStorage } from "../utils/localStorage";
+
+const axiosClient = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.example.com", // Use an environment variable for flexibility
+  headers: {
+    "Content-Type": "application/json",
+  },
+  timeout: 5000, // Set a timeout for requests
+});
+
+// Optional: Add request interceptors
+axiosClient.interceptors.request.use(
+  (config) => {
+    // Add authentication token or custom headers
+    const token = getLocalStorage("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// Optional: Add response interceptors
+axiosClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    // Handle global errors like token expiration
+    console.error("API error:", error.response?.data || error.message);
+    return Promise.reject(error);
+  }
+);
+
+export default axiosClient;
