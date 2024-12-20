@@ -1,5 +1,6 @@
 import axios from "axios";
 import { getLocalStorage } from "../utils/localStorage";
+import axiosRetry from "axios-retry";
 
 const axiosClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.example.com", // Use an environment variable for flexibility
@@ -7,6 +8,13 @@ const axiosClient = axios.create({
     "Content-Type": "application/json",
   },
   timeout: 5000, // Set a timeout for requests
+});
+
+// Retry failed requests
+
+axiosRetry(axiosClient, {
+  retries: 3, // Retry up to 3 times
+  retryCondition: (error) => error.response?.status >= 500, // Retry for server errors
 });
 
 // Optional: Add request interceptors
