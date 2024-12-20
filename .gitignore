@@ -11,8 +11,6 @@
 
 # Testing
 /coverage
-*.spec.*
-*.test.*
 
 # Environment variables
 .env
