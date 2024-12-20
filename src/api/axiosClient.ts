@@ -3,7 +3,9 @@ import { getLocalStorage } from "../utils/localStorage";
 import axiosRetry from "axios-retry";
 
 const axiosClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.example.com", // Use an environment variable for flexibility
+  baseURL:
+    process.env.NEXT_PUBLIC_API_BASE_URL ||
+    "https://668025b656c2c76b495b4b2e.mockapi.io", // Use an environment variable for flexibility
   headers: {
     "Content-Type": "application/json",
   },
@@ -21,6 +23,7 @@ axiosRetry(axiosClient, {
 axiosClient.interceptors.request.use(
   (config) => {
     // Add authentication token or custom headers
+    if (typeof window === "undefined") return config;
     const token = getLocalStorage("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
