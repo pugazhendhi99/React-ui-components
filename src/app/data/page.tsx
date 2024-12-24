@@ -1,5 +1,6 @@
 import apiService from "../../api/apiService";
 import { formatDate } from "../../utils/date";
+import "./styles.scss";
 
 export default async function ProductPage({
   params,
@@ -12,7 +13,7 @@ export default async function ProductPage({
     console.log("product", product);
 
     return (
-      <div>
+      <div className="container-vertical py-md">
         {product?.map((product) => (
           <div key={product?.id}>
             <h1>Product: {product.name}</h1>

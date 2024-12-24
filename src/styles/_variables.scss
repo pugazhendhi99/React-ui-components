@@ -1,0 +1,85 @@
+// _utilities.scss
+
+// Define your maps for spacings, flex directions, and alignment
+$spacings: (
+  none: 0,
+  xs: 0.25rem,
+  sm: 0.5rem,
+  md: 1rem,
+  lg: 1.5rem,
+  xl: 2rem,
+);
+
+$flex-directions: (
+  vertical: column,
+  horizontal: row,
+);
+
+$align-items: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  baseline: baseline,
+  stretch: stretch,
+);
+
+@mixin align-items($alignment) {
+  align-items: map-get($align-items, $alignment);
+}
+
+@mixin flex-container($direction) {
+  display: flex;
+  flex-direction: map-get($flex-directions, $direction);
+}
+
+@each $direction, $dir-value in $flex-directions {
+  .container-#{$direction} {
+    @include flex-container($direction);
+  }
+}
+
+@each $align, $align-value in $align-items {
+  .align-#{$align} {
+    @include align-items($align);
+  }
+}
+
+// Define a single mixin for applying all types of spacing
+@mixin apply-spacing($property, $value, $direction: all) {
+  @if $direction == "horizontal" {
+    #{$property}-left: map-get($spacings, $value);
+    #{$property}-right: map-get($spacings, $value);
+  } @else if $direction == "vertical" {
+    #{$property}-top: map-get($spacings, $value);
+    #{$property}-bottom: map-get($spacings, $value);
+  } @else {
+    #{$property}: map-get($spacings, $value);
+  }
+}
+
+// Generate utility classes for spacing
+@each $key, $value in $spacings {
+  // General padding and margin
+  .p-#{$key} {
+    @include apply-spacing(padding, $key);
+  }
+  .m-#{$key} {
+    @include apply-spacing(margin, $key);
+  }
+
+  // Horizontal padding and margin
+  .px-#{$key} {
+    @include apply-spacing(padding, $key, horizontal);
+  }
+  .mx-#{$key} {
+    @include apply-spacing(margin, $key, horizontal);
+  }
+
+  // Vertical padding and margin
+  .py-#{$key} {
+    @include apply-spacing(padding, $key, vertical);
+  }
+  .my-#{$key} {
+    @include apply-spacing(margin, $key, vertical);
+  }
+}
