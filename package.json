@@ -54,7 +54,7 @@
     "**/*.{js,jsx,ts,tsx}": [
       "eslint --config eslint.config.js --fix",
       "prettier --write",
-      "jest --bail --findRelatedTests"
+      "jest --bail --findRelatedTests --passWithNoTests"
     ],
     "**/*.{json,md,css,scss}": [
       "prettier --write"

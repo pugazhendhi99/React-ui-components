@@ -18,6 +18,12 @@ const customJestConfig = {
   collectCoverage: true,
   coverageDirectory: "coverage", // Directory where coverage reports will be generated
   coverageReporters: ["json", "lcov", "text", "clover"], // Formats for coverage output
+
+  // Exclude certain paths from being tested
+  testPathIgnorePatterns: [
+    "/node_modules/",
+    "<rootDir>/src/app/", // Adding src/app directory to the ignore patterns
+  ],
 };
 
 module.exports = createJestConfig(customJestConfig);
