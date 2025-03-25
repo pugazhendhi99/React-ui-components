@@ -1,0 +1,101 @@
+.sidebar {
+  width: 20%;
+  background-color: white;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid #e5e7eb;
+  height: calc(100vh - 24px - 24px); /* Subtract the height of the header */
+  overflow-y: auto;
+  scrollbar-width: none; /* Hide scrollbar in Firefox */
+  -ms-overflow-style: none; /* Hide scrollbar in Internet Explorer & Edge */
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none; /* Hide scrollbar in Chrome, Safari */
+}
+
+/* Logo Styling */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+}
+
+/* Section Items */
+.section-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Navigation Item */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+  text-decoration: none;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Hover Effect */
+.nav-item:hover {
+  background-color: #f3f4f6;
+}
+
+/* Active Item */
+.nav-item.active {
+  background-color: #f9a8d4; /* Match light pink color from the first image */
+  color: #b91c1c;
+}
+
+/* Icons */
+.icon {
+  font-size: 1.2rem;
+}
+
+/* Adjustments for Mobile Responsiveness */
+@media (max-width: 768px) {
+  .sidebar {
+      width: 100%;
+      height: auto;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      border-right: none;
+      border-top: 1px solid #e5e7eb;
+      padding: 1rem;
+  }
+
+  .logo-container {
+      margin-bottom: 1rem;
+  }
+
+  .section-title {
+      font-size: 10px;
+  }
+
+  .nav-item {
+      font-size: 14px;
+      padding: 0.5rem;
+  }
+
+  .icon {
+      font-size: 1rem;
+  }
+}
