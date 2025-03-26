@@ -1,167 +1,145 @@
-// Corrected the path to 'assets'
-// import FlatUnSelected from '../../public/assets/sidebar_icons/ic_homefy_flat.svg';
+import { ROUTES } from './routes';
 
+export interface SidebarItems {
+  title: string;
+  path: string;
+  icon: string;
+  
+}
 
-export const sidebarSections = [
+export interface SidebarMenu {
+  title: string;
+  items: SidebarItems[];
+}
+
+export const sidebarSections: SidebarMenu[] = [
+
   {
     title: "COMMUNITY",
     items: [
       {
         title: "Dashboard",
-        path: "/community/Dashboard",
-        icon: '/assets/sidebar_icons/ic_homefy_dashboard.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_dashboard.svg',
+        path: ROUTES.COMMUNITY.DASHBOARD,
+        icon: "ic_homefy_dashboard",
       },
 
-      {
-        title: "Flats",
-        path: "/community/Flat",
-        icon:'/assets/sidebar_icons/ic_homefy_flat.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_flat.svg',
+      { title: "Flats",
+        path: ROUTES.COMMUNITY.FLATS, 
+        icon: "ic_homefy_flat", 
       },
 
-      {
-        title: "Requests",
-        path: "/community/Requests",
-        icon: '/assets/sidebar_icons/ic_homefy_requests.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_requests.svg',
+      { title: "Requests",
+        path: ROUTES.COMMUNITY.REQUESTS, 
+        icon: "ic_homefy_requests", 
       },
+
     ],
   },
-
 
   {
     title: "MONEY",
-    whiteIconGroup: '/assets/sidebar_icons/ic_navbar_open_money.svg',
-        iconGroup: '/assets/sidebar_icons/ic_navbar_mone.svg',
     items: [
-      { title: "Maintenance",
-        path: "/money/Maintenance",
-        icon:'/assets/sidebar_icons/ic_homefy_bills.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_bills.svg',
+      { title: "Maintenance"
+        , path: ROUTES.MONEY.MAINTENANCE, 
+        icon: "ic_homefy_maintenance", 
        },
 
       { title: "Income & Expense",
-         path: "/money/Income-Expense",
-         icon:'/assets/sidebar_icons/ic_homefy_cash_flow.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_cash_flow.svg',
+        path: ROUTES.MONEY.INCOME_EXPENSE, 
+        icon: "ic_homefy_cash_flow", 
+        }
 
-         },
     ],
   },
 
-  
   {
     title: "CONNECTION",
-    whiteIconGroup: '/assets/sidebar_icons/ic_navbar_open_connectionsy.svg',
-    iconGroup: '/assets/sidebar_icons/ic_navbar_connections.svg',
     items: [
       { title: "Help Desk",
-         path: "/connection/Help-Desk",
-         icon:'/assets/sidebar_icons/ic_homefy_complaint.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_complaints.svg', 
-      },
+        path: ROUTES.CONNECTION.HELP_DESK, 
+        icon: "ic_homefy_complaint",
+         },
 
       { title: "Forum",
-        path: "/connection/Forum",
-        icon:'/assets/sidebar_icons/ic_homefy_forum.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_forum.svg', 
-      },
+        path: ROUTES.CONNECTION.FORUM, 
+        icon: "ic_homefy_forum", 
+ },
 
-
-      { title: "Polls", 
-        path: "/connection/Polls", 
-        icon:'/assets/sidebar_icons/ic_homefy_polls.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_polls.svg',
-      },
-
+      { title: "Polls",
+        path: ROUTES.CONNECTION.POLLS, 
+        icon: "ic_homefy_polls",
+          },
 
       { title: "Announcement",
-        path: "/connection/Announcement",
-        icon:'/assets/sidebar_icons/ic_homefy_annoucement.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_announcement.svg', 
-      },
+        path: ROUTES.CONNECTION.ANNOUNCEMENT,
+         icon: "ic_homefy_annoucement", 
+        },
 
+      { title: "Meetings",
+        path: ROUTES.CONNECTION.MEETINGS, 
+        icon: "ic_meetings",
+         },
 
-      { title: "Meetings", 
-        path: "/connection/Meetings",
-        icon:'/assets/sidebar_icons/ic_meetings.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_meetings.svg', 
-      },
+      { title: "Admin Forum",
+        path: ROUTES.CONNECTION.ADMIN_FORUM, 
+        icon: "ic_homefy_admin_forum", 
+         },
 
-      { title: "Admin Forum", 
-        path: "/connection/Admin-Forum",
-        icon:'/assets/sidebar_icons/ic_homefy_admin_forum.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_admin_forum.svg', 
-      },
-
-
-      { title: "SOS", 
-        path: "/connection/Sos",
-        icon:'/assets/sidebar_icons/ic_homefy_sos.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_sos.svg',
-       },
+      { title: "SOS",
+        path: ROUTES.CONNECTION.SOS, 
+        icon: "ic_homefy_sos", 
+         }
 
     ],
   },
+
   {
     title: "READINGS",
-    whiteIconGroup: '/assets/sidebar_icons/ic_navbar_open_reading.svg',
-    iconGroup: '/assets/sidebar_icons/ic_navbar_reading.svg',
     items: [
-      { title: "Diesel Tank", 
-        path: "/readings/Diesel-Tank",
-        icon:'/assets/sidebar_icons/ic_homefy_diesel.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_homefy_sel_diesel.svg', 
-      },
+      { title: "Diesel Tank",
+        path: ROUTES.READINGS.DIESEL_TANK, 
+        icon: "ic_homefy_diesel",
+         },
 
-      { title: "STP", 
-        path: "/readings/Stp",
-        icon:'/assets/sidebar_icons/ic_homefy_stp.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_stp.svg',
-      },
+      { title: "STP",
+        path: ROUTES.READINGS.STP, 
+        icon: "ic_homefy_stp", 
+         },
 
-      { title: "Water Log", 
-        path: "/readings/Water-log", 
-        icon:'/assets/sidebar_icons/ic_homefy_waterlog.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_waterlog.svg',
-      },
+      { title: "Water Log",
+        path: ROUTES.READINGS.WATER_LOG, 
+        icon: "ic_homefy_waterlog", 
+        },
 
       { title: "Diesel Generator", 
-        path: "/readings/Diesel-Generator",
-        icon:'/assets/sidebar_icons/ic_homefy_diesel_generator.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_diesel_generator.svg',
-       },
+        path: ROUTES.READINGS.DIESEL_GENERATOR, 
+        icon: "ic_homefy_diesel_generator", 
+        },
 
       { title: "EB Meter", 
-        path: "/readings/Eb-Meter",
-        icon:'/assets/sidebar_icons/ic_homefy_eb_meter.svg',
-        whiteIcon: '/assets/sidebar_iconsic_sel_homefy_eb_meter.svg', 
-      },
+        path: ROUTES.READINGS.EB_METER, 
+        icon: "ic_homefy_eb_meter", 
+         }
 
     ],
   },
+
   {
     title: "PEOPLE",
-    whiteIconGroup: '/assets/sidebar_icons/ic_navbar_open_people.svg',
-    iconGroup: '/assets/sidebar_icons/ic_navbar_people.svg',
     items: [
       { title: "Staff Management", 
-        path: "/people/Staff-Management", 
-        icon:'/assets/sidebar_icons/ic_homefy_staff_management.svg',
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_staff_management.svg',
+        path: ROUTES.PEOPLE.STAFF_MANAGEMENT,
+         icon: "ic_homefy_staff_management", 
       },
 
-      { title: "Contact Book",     
-        path: "/people/Contact-Book", 
-        icon:'/assets/sidebar_icons/ic_homefy_contact_book.svg',    
-        whiteIcon: '/assets/sidebar_icons/ic_sel_homefy_contact_book.svg',    
-      },
+      { title: "Contact Book", 
+        path: ROUTES.PEOPLE.CONTACT_BOOK, 
+        icon: "ic_homefy_contact_book", 
+        }
+
     ],
   },
 ];
 
-export default sidebarSections;    
 
-
-
+export default sidebarSections;

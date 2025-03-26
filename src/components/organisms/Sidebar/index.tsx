@@ -1,13 +1,23 @@
-'use client';
-import Link from "next/link";
+"use client";
+
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import logo from "../../../../public/assets/logo.svg";
-import { sidebarSections } from "../../../utils/constants";
+import { SidebarMenu, sidebarSections } from "../../../utils/constants";
 import "./style.scss"; // Import SCSS styles
+import SidebarItem from "../../molecules/SidebarItem";
 
 export default function Sidebar() {
-  const pathname = usePathname();
+
+  const renderSidebarSections = ({ title, items }: SidebarMenu) => (
+    <div key={String(title)} className="section">
+      <h2 className="section-title">{title}</h2>
+      <div className="section-items">
+        {items.map((item) => (
+          <SidebarItem key={item.path} {...item} />
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <aside className="sidebar">
@@ -17,29 +27,7 @@ export default function Sidebar() {
       </div>
 
       {/* Sidebar Sections */}
-      {sidebarSections.map((section) => ( 
-        <div key={String(section.title)} className="section">
-          <h2 className="section-title">{section.title}</h2>
-          <div className="section-items">
-            {section.items.map((item) => {
-              const isActive = pathname === `/admin${item.path}`;
-              return (
-                <Link
-                  key={item.path}
-                  href={`/admin${item.path}`} // Ensure proper routing
-                  className={`nav-item ${isActive ? "active" : ""}`}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  <span className="icon">
-                    <Image src={item.icon} width={16} height={16} alt={item.title} />
-                  </span>
-                  <span className="item-title">{item.title}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      ))}
+      {sidebarSections.map(renderSidebarSections)}
     </aside>
   );
 }
