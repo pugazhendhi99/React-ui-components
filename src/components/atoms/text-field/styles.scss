@@ -1,0 +1,83 @@
+.container {
+    width: 100%;
+  }
+  
+  .form-input {
+    position: relative;
+    align-items: center;
+    border: 1px solid #a0a0a0; /* Medium grey */
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .form-input.error {
+    border: 1px solid #ff4d4d; /* Danger (Red) */
+  }
+  
+  .form-input:hover {
+    border: 1px solid #505050; /* Hovered color */
+  }
+  
+  .leading-image-wrapper {
+    padding-left: 12px;
+  }
+  
+  .character-count {
+    margin: 8px 0 0 auto;
+    width: fit-content;
+    color: #7a7a7a; /* Dark border grey */
+    font-size: 12px;
+  }
+  
+  .tailing-image-wrapper {
+    padding-right: 12px;
+  }
+  
+  .disabled-image {
+    opacity: 0.5;
+    cursor: pointer;
+  }
+  
+  .form-input input {
+    width: 100%;
+    font-size: 16px;
+    padding: 28px 8px 8px 12px;
+    background-color: white;
+    color: black;
+    border: none;
+  }
+  
+  .form-input input:focus {
+    outline: none;
+  }
+  
+  .form-input label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #5a5a5a; /* Darker grey */
+    transition: 0.3s;
+    cursor: pointer;
+  }
+  
+  .form-input.input-with-icon label {
+    left: 48px;
+  }
+  
+  .form-input input:focus + label,
+  .form-input input:not(:placeholder-shown) + label {
+    top: 14px;
+    font-size: 12px;
+    color: #5a5a5a;
+  }
+  
+  .form-input:focus-within {
+    border: 1px solid #333333; /* Pressed state */
+  }
+  
+  .button-wrapper {
+    border-radius: 32px;
+  }
+  

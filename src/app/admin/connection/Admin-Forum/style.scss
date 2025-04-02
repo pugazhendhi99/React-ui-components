@@ -4,7 +4,43 @@ $secondary-color: #0056b3;
 $text-color: #ffffff;
 $bg-color: #1e1e2f;
 
-.homepage-container {
+// .homepage-container {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   height: 100vh;
+//   background-color: $bg-color;
+//   color: $text-color;
+//   text-align: center;
+//   padding: 20px;
+
+//   .homepage-title {
+//     font-size: 2.5rem;
+//     font-weight: bold;
+//     margin-bottom: 10px;
+//     transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+
+//     &:hover {
+//       transform: scale(1.1);
+//       color: $primary-color;
+//     }
+//   }
+
+//   .homepage-text {
+//     font-size: 1.2rem;
+//     opacity: 0.8;
+//     transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+
+//     &:hover {
+//       opacity: 1;
+//       letter-spacing: 1px;
+//     }
+//   }
+// }
+
+
+.admin-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,7 +51,7 @@ $bg-color: #1e1e2f;
   text-align: center;
   padding: 20px;
 
-  .homepage-title {
+  .admin-title {
     font-size: 2.5rem;
     font-weight: bold;
     margin-bottom: 10px;
@@ -27,7 +63,7 @@ $bg-color: #1e1e2f;
     }
   }
 
-  .homepage-text {
+  .admin-text {
     font-size: 1.2rem;
     opacity: 0.8;
     transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
@@ -35,6 +71,33 @@ $bg-color: #1e1e2f;
     &:hover {
       opacity: 1;
       letter-spacing: 1px;
+    }
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .input-phone {
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #e91e63;
     }
   }
 }

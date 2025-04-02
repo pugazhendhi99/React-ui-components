@@ -1,40 +1,73 @@
-// Define color variables
-$primary-color: #007bff;
-$secondary-color: #0056b3;
-$text-color: #ffffff;
-$bg-color: #1e1e2f;
+
 
 .homepage-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  background-color: $bg-color;
-  color: $text-color;
-  text-align: center;
   padding: 20px;
-
+  background-color:lightblue;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+ width: 50%;
+  height:50%;
+  margin: 110px auto;
+  
   .homepage-title {
-    font-size: 2.5rem;
+    font-size: 24px;
     font-weight: bold;
+    color: #333;
     margin-bottom: 10px;
-    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
-
-    &:hover {
-      transform: scale(1.1);
-      color: $primary-color;
-    }
   }
 
   .homepage-text {
-    font-size: 1.2rem;
-    opacity: 0.8;
-    transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+    font-size: 16px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 20px;
+  }
 
-    &:hover {
-      opacity: 1;
-      letter-spacing: 1px;
+  /* Tabs Section */
+  .tab-container {
+    width: 100%;
+    margin-top: 10px;
+
+    .flex {
+      display: flex;
+      justify-content: space-around;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    li {
+      list-style: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #555;
+      transition: all 0.3s ease-in-out;
+
+      &:hover {
+        color: #007bff;
+      }
+
+      &[data-selected="true"] {
+        font-weight: bold;
+        color: #007bff;
+        border-bottom: 3px solid #007bff;
+      }
     }
   }
+
+  /* Tab Content */
+  .tab-content {
+    width: 100%;
+    padding: 20px;
+    font-size: 16px;
+    text-align: center;
+    color: #333;
+  }
 }
+
+
+

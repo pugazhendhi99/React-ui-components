@@ -1,40 +1,162 @@
-// Define color variables
-$primary-color: #007bff;
-$secondary-color: #0056b3;
-$text-color: #ffffff;
-$bg-color: #1e1e2f;
+// Variables
+$primary-color: #4361ee;
+$secondary-color: #f72585;
+$background-light: #f8f9fa;
+$text-dark: #2b2d42;
+$text-light: #f8f9fa;
+$border-radius: 12px;
+$box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+$transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 
-.homepage-container {
+// Container Styles
+.meetings-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  background-color: $bg-color;
-  color: $text-color;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, $background-light 0%, #e9ecef 100%);
   text-align: center;
-  padding: 20px;
+  animation: fadeIn 1s ease-out;
 
-  .homepage-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 
-    &:hover {
-      transform: scale(1.1);
-      color: $primary-color;
+// Typography
+.meetings-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: $primary-color;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+.meetings-text {
+  font-size: 1.1rem;
+  color: lighten($text-dark, 20%);
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+// Button Styles (enhancing the existing button)
+button {
+  padding: 0.8rem 2rem;
+  border-radius: $border-radius;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  border: none;
+  background: $primary-color;
+  color: white;
+  box-shadow: $box-shadow;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: darken($primary-color, 10%);
+    transition: $transition;
+    z-index: -1;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba($primary-color, 0.2);
+
+    &::before {
+      width: 100%;
     }
   }
 
-  .homepage-text {
-    font-size: 1.2rem;
-    opacity: 0.8;
-    transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .meetings-container {
+    padding: 1.5rem;
+  }
+
+  .meetings-title {
+    font-size: 2rem;
+  }
+
+  .meetings-text {
+    font-size: 1rem;
+  }
+}
+
+// Dark Mode Support
+@media (prefers-color-scheme: dark) {
+  .meetings-container {
+    background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+  }
+
+  .meetings-title {
+    color: $text-light;
+
+    &::after {
+      background: $secondary-color;
+    }
+  }
+
+  .meetings-text {
+    color: rgba($text-light, 0.8);
+  }
+
+  button {
+    background: $secondary-color;
+
+    &::before {
+      background: darken($secondary-color, 10%);
+    }
 
     &:hover {
-      opacity: 1;
-      letter-spacing: 1px;
+      box-shadow: 0 6px 24px rgba($secondary-color, 0.3);
+    }
+  }
+}
+
+// Special Effects
+.meetings-container {
+  perspective: 1000px;
+
+  button {
+    transform-style: preserve-3d;
+
+    &:hover {
+      transform: translateY(-2px) rotateX(10deg);
     }
   }
 }

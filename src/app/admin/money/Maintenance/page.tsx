@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import './style.scss';
-import img from '../../../../assets/sample/11 (2).jpg';
+import logo from '../../../../../public/logo.svg'
 import { ImageView } from '../../../../components/atoms/index';
 
 const Maintenance = () => {
@@ -12,13 +12,13 @@ const Maintenance = () => {
 
       <div className="profile-card">
         <ImageView
-          src={img}  // ✅ Use the imported image variable
+          src={logo}  // ✅ Use the imported image variable
           alt="User Profile"
-          imgWidth={300}
-          imgHeight={300}
+          imgWidth={100}
+          imgHeight={100}
           wrapperClass="profile-image"
         />
-        <h3>Minions</h3>
+        <h3>CODEDTX</h3>
       </div>
     </div>
   );

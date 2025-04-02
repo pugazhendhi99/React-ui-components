@@ -1,15 +1,16 @@
-// Define color variables
 $primary-color: #007bff;
 $secondary-color: #0056b3;
 $text-color: #ffffff;
 $bg-color: #1e1e2f;
+$border-color: #ddd;
 
 .homepage-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  height:80%;
+  width: 90%;
   background-color: $bg-color;
   color: $text-color;
   text-align: center;
@@ -37,4 +38,95 @@ $bg-color: #1e1e2f;
       letter-spacing: 1px;
     }
   }
+}
+
+/* Tabs Section */
+.tab-container {
+  width: 100%;
+  margin-top: 10px;
+
+  .flex {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 2px solid $border-color;
+    padding-bottom: 5px;
+  }
+
+  li {
+    list-style: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #555;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    &[data-selected="true"] {
+      font-weight: bold;
+      color: $primary-color;
+      border-bottom: 3px solid $primary-color;
+    }
+  }
+}
+
+/* Tab Content */
+.page-container-child-tab,
+.page-container-child {
+  width: 100%;
+  padding: 20px;
+  font-size: 16px;
+  text-align: center;
+  color: #333;
+}
+
+/* Button */
+.custom-button {
+  background-color: $primary-color;
+  color: $text-color;
+  border: none;
+  padding: 10px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+  border-radius: 5px;
+
+  &:hover {
+    background-color: $secondary-color;
+  }
+}
+
+/* Page Container Wrapper */
+.page-content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f5f5f5;
+  border-bottom: 2px solid $border-color;
+}
+
+/* Back Arrow */
+.back-arrow-wrapper {
+  display: flex;
+  align-items: center;
+
+  .back-arrow {
+    cursor: pointer;
+    margin-right: 10px;
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* Search and Filter Section */
+.content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }

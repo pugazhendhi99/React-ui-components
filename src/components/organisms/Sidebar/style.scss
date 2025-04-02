@@ -1,3 +1,19 @@
+// style.scss
+
+// Theme Variables (consistent with your meetings container)
+$primary-color: #4361ee;
+$secondary-color: #f72585;
+$background-light: #f8f9fa;
+$background-dark: #121212;
+$sidebar-light: #ffffff;
+$sidebar-dark: #1e1e1e;
+$text-dark: #2b2d42;
+$text-light: #f8f9fa;
+$border-radius: 12px;
+$box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+$transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+$section-divider: 1px solid rgba($primary-color, 0.1);
+
 .sidebar {
   width: 20%;
   background-color: white;
@@ -7,97 +23,138 @@
   overflow-y: auto;
   scrollbar-width: none; /* Hide scrollbar in Firefox */
   -ms-overflow-style: none; /* Hide scrollbar in Internet Explorer & Edge */
-}
-
+ 
 .sidebar::-webkit-scrollbar {
   display: none; /* Hide scrollbar in Chrome, Safari */
 }
 
-/* Logo Styling */
-.logo-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 2rem;
-  padding-top: 10PX;
+  .logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    padding: 0 0.5rem;
+
+    .logo {
+      transition: $transition;
+      &:hover {
+        transform: scale(1.05) rotateZ(-2deg);
+      }
+    }
+  }
+
+  .section {
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.5s ease-out forwards;
+
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: $i * 0.1s;
+      }
+    }
+
+    &:not(:last-child) {
+      border-bottom: $section-divider;
+      padding-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba($text-dark, 0.6);
+      margin-bottom: 1rem;
+      font-weight: 600;
+      padding: 0 0.75rem;
+    }
+
+    .section-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
 }
 
-/* Section Titles */
-.section-title {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #6b7280;
-  margin-bottom: 0.75rem;
-  padding-left: 0.5rem;
+// Dark Mode - System Preference
+@media (prefers-color-scheme: dark) {
+  .sidebar {
+    background-color: $sidebar-dark;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+    .section {
+      &:not(:last-child) {
+        border-bottom: 1px solid rgba($text-light, 0.1);
+      }
+
+      .section-title {
+        color: rgba($text-light, 0.6);
+      }
+    }
+  }
 }
 
-/* Section Items */
-.section-items {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-left: 14px;
+// Dark Mode - Data Attribute Approach
+[data-theme="dark"] {
+  .sidebar {
+    background-color: $sidebar-dark;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+    .section {
+      &:not(:last-child) {
+        border-bottom: 1px solid rgba($text-light, 0.1);
+      }
+
+      .section-title {
+        color: rgba($text-light, 0.6);
+      }
+    }
+  }
 }
 
-/* Navigation Item */
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s;
-  text-decoration: none;
-  color: #374151;
-  font-size: 16px;
-  font-weight: 400;
+// Light Mode - Data Attribute Approach
+[data-theme="light"] {
+  .sidebar {
+    background-color: $sidebar-light;
+    box-shadow: $box-shadow;
+
+    .section {
+      &:not(:last-child) {
+        border-bottom: $section-divider;
+      }
+
+      .section-title {
+        color: rgba($text-dark, 0.6);
+      }
+    }
+  }
 }
 
-/* Hover Effect */
-// .nav-item:hover {
-//   background-color: #f3f4f6;
-// }
-
-/* Active Item */
-.nav-item.active {
-  background-color: #f9a8d4; /* Match light pink color from the first image */
-  color: #b91c1c;
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-/* Icons */
-.icon {
-  font-size: 1.2rem;
-}
-
-/* Adjustments for Mobile Responsiveness */
+// Responsive Design
 @media (max-width: 768px) {
   .sidebar {
+    width: 72px;
+    padding: 1rem 0.5rem;
+    align-items: center;
+
+    .logo-container {
+      .logo {
+        width: 40px;
+        height: auto;
+      }
+    }
+
+    .section {
       width: 100%;
-      height: auto;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      border-right: none;
-      border-top: 1px solid #e5e7eb;
-      padding: 1rem;
-  }
-
-  .logo-container {
-      margin-bottom: 1rem;
-  }
-
-  .section-title {
-      font-size: 10px;
-  }
-
-  .nav-item {
-      font-size: 14px;
-      padding: 0.5rem;
-  }
-
-  .icon {
-      font-size: 1rem;
+      
+      .section-title {
+        display: none;
+      }
+    }
   }
 }

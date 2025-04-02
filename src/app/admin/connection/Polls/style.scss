@@ -1,40 +1,301 @@
-// Define color variables
-$primary-color: #007bff;
-$secondary-color: #0056b3;
-$text-color: #ffffff;
-$bg-color: #1e1e2f;
+// style.scss
 
-.homepage-container {
+// Theme Variables
+$primary-color: #4361ee;
+$secondary-color: #f72585;
+$background-light: #f8f9fa;
+$background-dark: #121212;
+$card-light: #ffffff;
+$card-dark: #1e1e1e;
+$text-dark: #2b2d42;
+$text-light: #f8f9fa;
+$error-color: #ef4444;
+$border-radius: 12px;
+$box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+$transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+// Base Styles
+.meeting-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background-color: $bg-color;
-  color: $text-color;
-  text-align: center;
-  padding: 20px;
+  min-height: 100vh;
+  padding: 2rem;
+  background: $background-light;
+  transition: $transition;
 
-  .homepage-title {
+  // Typography
+  .meeting-title {
     font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 1rem;
+    position: relative;
+    transition: $transition;
 
-    &:hover {
-      transform: scale(1.1);
-      color: $primary-color;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: $primary-color;
+      border-radius: 2px;
+      transition: $transition;
     }
   }
 
-  .homepage-text {
-    font-size: 1.2rem;
-    opacity: 0.8;
-    transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+  .meeting-description {
+    font-size: 1.1rem;
+    color: lighten($text-dark, 20%);
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    transition: $transition;
+  }
 
-    &:hover {
-      opacity: 1;
-      letter-spacing: 1px;
+  // Card Styles
+  .meeting-card {
+    background: $card-light;
+    border-radius: $border-radius;
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: $box-shadow;
+    transition: $transition;
+
+    .card-title {
+      font-size: 1.5rem;
+      color: $text-dark;
+      margin-bottom: 1.5rem;
+      transition: $transition;
+    }
+
+    // Form Elements
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        // color: white;
+        transition: $transition;
+      }
+    }
+
+    .error-text {
+      color: $error-color;
+      margin-top: -1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
     }
   }
+
+  // Button Styles
+  .schedule-btn {
+    padding: 0.8rem 2rem;
+    border-radius: $border-radius;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: $transition;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: none;
+    background: $primary-color;
+    color: white;
+    box-shadow: $box-shadow;
+    width: 100%;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: darken($primary-color, 10%);
+      transition: $transition;
+      z-index: -1;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba($primary-color, 0.2);
+
+      &::before {
+        width: 100%;
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// Dark Mode - System Preference
+@media (prefers-color-scheme: dark) {
+  .meeting-container {
+    background: $background-dark;
+
+    .meeting-title {
+      color: $text-light;
+
+      &::after {
+        background: $secondary-color;
+      }
+    }
+
+    .meeting-description {
+      color: rgba($text-light, 0.8);
+    }
+
+    .meeting-card {
+      background: $card-dark;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+      .card-title {
+        color: $text-light;
+      }
+
+      .form-label {
+        color: $text-light;
+      }
+    }
+
+    .schedule-btn {
+      background: $secondary-color;
+
+      &::before {
+        background: darken($secondary-color, 10%);
+      }
+
+      &:hover {
+        box-shadow: 0 6px 24px rgba($secondary-color, 0.3);
+      }
+    }
+  }
+}
+
+// Dark Mode - Data Attribute Approach
+[data-theme="dark"] {
+  .meeting-container {
+    background: $background-dark;
+
+    .meeting-title {
+      color: $text-light;
+
+      &::after {
+        background: $secondary-color;
+      }
+    }
+
+    .meeting-description {
+      color: rgba($text-light, 0.8);
+    }
+
+    .meeting-card {
+      background: $card-dark;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+      .card-title {
+        color: $text-light;
+      }
+
+      .form-label {
+        color: white;
+      }
+    }
+
+    .schedule-btn {
+      background: $secondary-color;
+
+      &::before {
+        background: darken($secondary-color, 10%);
+      }
+
+      &:hover {
+        box-shadow: 0 6px 24px rgba($secondary-color, 0.3);
+      }
+    }
+  }
+}
+
+// Light Mode - Data Attribute Approach
+[data-theme="light"] {
+  .meeting-container {
+    background: $background-light;
+
+    .meeting-title {
+      color: $text-dark;
+
+      &::after {
+        background: $primary-color;
+      }
+    }
+
+    .meeting-description {
+      color: lighten($text-dark, 20%);
+    }
+
+    .meeting-card {
+      background: $card-light;
+      box-shadow: $box-shadow;
+
+      .card-title {
+        color: $text-dark;
+      }
+
+      .form-label {
+        color: black;
+      }
+    }
+
+    .schedule-btn {
+      background: $primary-color;
+
+      &::before {
+        background: darken($primary-color, 10%);
+      }
+
+      &:hover {
+        box-shadow: 0 6px 24px rgba($primary-color, 0.2);
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .meeting-container {
+    padding: 1.5rem;
+
+    .meeting-title {
+      font-size: 2rem;
+    }
+
+    .meeting-description {
+      font-size: 1rem;
+    }
+
+    .meeting-card {
+      padding: 1.5rem;
+    }
+  }
+}
+
+// Animation
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.meeting-container {
+  animation: fadeIn 0.5s ease-out;
 }

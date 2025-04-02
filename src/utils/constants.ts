@@ -12,6 +12,7 @@ export interface SidebarMenu {
   items: SidebarItems[];
 }
 
+export const MAX_TABLE_ITEMS = 10
 export const sidebarSections: SidebarMenu[] = [
 
   {

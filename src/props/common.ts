@@ -17,7 +17,7 @@ export type FormValueType = string | string[] | number | IFormData | IFile | IFi
 
 export type FileAttachmentType = string | string[] | JSONObject
 
-export type VariantType = "outlined" | "text" | "danger" | "default"
+export type VariantType = "outlined" | "text" | "danger" | "default"| 'contained'
 
 export type PopupType = "dialog" | "popover"
 
@@ -26,6 +26,8 @@ export type DropdownType = IFormData | string | number
 export type CustomWheelType = "days" | "months" | "years" | "hours" | "minutes" | "meridians"
 
 export type DateTimePickerType = "date" | "time" | "date-time"
+
+
 
 // Removed duplicate import of ImageProps
 import { MouseEventHandler } from "react";
@@ -105,21 +107,29 @@ export interface BreadCrumbsProps {
 }
 
 export interface IPopup {
-    children?: ReactNode
-    message?: string
-    title?: string
-    primaryButton?: string | null
-    onClickPrimary?: () => void
-    secondaryButton?: string | null
-    onClickSecondary?: () => void
-    type?: PopupType
-    heading?: string
-    closeIcon?: boolean
-    leadingIcon?: string | StaticImageData
-    buttonType?: VariantType
-    isClosable?: boolean
-    isTooDark?: boolean
+    title?: string;
+    message?: string;
+    primaryButton?: string;
+    secondaryButton?: string;
+    onClickPrimary?: () => void;
+    onClickSecondary?: () => void;
+    leadingIcon?: string;
+    closeIcon?: boolean;
+    buttonType?: "default" | "outlined" | "text"; // Ensure this matches Button types
+    isClosable?: boolean;
+    isTooDark?: boolean;
+    children?: React.ReactNode;
+    type?: "dialog" | "popover";
+    heading?: string; // Added heading property
+    formFields?: {
+        name: string;
+        label: string;
+        type: string;
+        placeholder?: string;
+        options?: { value: string; label: string }[];
+      }[];
 }
+
 export interface PopupProps {
     popup: IPopup
     togglePopup: (popup?: IPopup) => void
