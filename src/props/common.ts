@@ -169,7 +169,10 @@ export interface CheckboxProps {
 }
 
 export interface RadioButtonProps extends CheckboxProps {
+    items: { id: string; label: string }[]; // Define RadioOption structure inline or replace with the correct type
+    onSelectItem: (id: string) => void;
     radioGroupName?: string
+    darkMode?: boolean; // Add darkMode as an optional property
 }
 
 export interface FormElementProps {
@@ -234,9 +237,12 @@ export interface TextFieldCalendarProps extends TextFieldProps {
 }
 
 export interface TextAreaProps extends FormElementProps, InputHTMLAttributes<HTMLTextAreaElement> {
-    onChangeData: (value: FormValueType) => void
+    onChangeData: (value: FormValueType) => void;
+    label?: string;
+    error?: string;
+    maxLength?: number;
+    wrapperClass?: string;
 }
-
 type FileType =
     | "image/apng"
     | "image/bmp"
@@ -254,17 +260,23 @@ type FileType =
     | "application/pdf"
     | "image/*"
 
-export interface FileUploadProps {
-    wrapperClass?: string
-    children?: ReactNode
-    isMultiple?: boolean
-    fileType?: FileType | FileType[]
-    name?: string
-    maxSize?: number
-    onChangeData?: (file: FormValueType, selIndex?: number) => void
-    error?: string
-    inputClassName?: string
-}
+    export interface Base64File {
+        file: string;       // base64 string
+        fileName: string;   // original file name (without extension)
+      }
+
+    export interface FileUploadProps {
+        disabled?: boolean;
+        wrapperClass?: string;
+        inputClassName?: string;
+        name?: string;
+        children?: React.ReactNode;
+        isMultiple?: boolean;
+        fileType?: string | string[]; // e.g., "image/*" or ["image/png", "image/jpeg"]
+        maxSize?: number; // in bytes (default: 150KB = 153600)
+        error?: string;
+        onChangeData?: (value: FormValueType | { [key: string]: FormValueType }) => void;
+      }
 
 export interface PageContainerProps {
     className?: string
@@ -415,6 +427,7 @@ export interface GroupFormItemProps extends FileUploadProps {
     description?: string
     value?: FormValueType | IAttachment | IAttachment[]
     name?: string
+    placeholder?: string;
     radioGroupName?: string
     maxLength?: number
     options?: DropdownType[]
@@ -437,6 +450,9 @@ export interface GroupFormProps {
     title?: string
     childElements: GroupFormItemProps[]
     children?: ReactNode
+    formElements: any; // Add the formElements property
+    onSubmit: (formData: any) => void;
+  submitLabel: string;
 }
 
 export interface FormModuleProps<T> {

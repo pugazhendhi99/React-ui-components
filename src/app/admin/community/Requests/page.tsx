@@ -13,10 +13,10 @@ const Requests = () => {
     <p className="homepage-text">This is the main homepage of your application.</p>
     
 <Button  
-       buttonWidth="200px" 
+       buttonWidth="100px" 
        buttonHeight="50px" 
-       iconWidth={100} 
-       iconHeight={100} 
+       iconWidth={40} 
+       iconHeight={40} 
        
     onClick={() => console.log("Button Clicked!")} 
     // leadingIcon={logo} 

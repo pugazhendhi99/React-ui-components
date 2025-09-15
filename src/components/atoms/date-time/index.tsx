@@ -1,3 +1,4 @@
+'use client';
 import './styles.scss';
 
 import React, { useState, ChangeEvent } from 'react';

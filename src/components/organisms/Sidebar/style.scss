@@ -1,6 +1,6 @@
 // style.scss
 
-// Theme Variables (consistent with your meetings container)
+// Theme Variables
 $primary-color: #4361ee;
 $secondary-color: #f72585;
 $background-light: #f8f9fa;
@@ -16,30 +16,58 @@ $section-divider: 1px solid rgba($primary-color, 0.1);
 
 .sidebar {
   width: 20%;
-  background-color: white;
-  padding: 1.5rem 1rem;
+  background-color: $sidebar-light; // Use variable instead of hardcoded white
+  padding: 0px 20px;
   border-right: 1px solid #e5e7eb;
-  height: calc(100vh - 24px - 24px); /* Subtract the height of the header */
+  height: 100vh;
   overflow-y: auto;
-  scrollbar-width: none; /* Hide scrollbar in Firefox */
-  -ms-overflow-style: none; /* Hide scrollbar in Internet Explorer & Edge */
- 
-.sidebar::-webkit-scrollbar {
-  display: none; /* Hide scrollbar in Chrome, Safari */
-}
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  display: flex;
+  flex-direction: column;
+  transition: $transition;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .sidebar-content::-webkit-scrollbar {
+    display: none;
+  }
 
   .logo-container {
+    // gap: 25px; /* Adjust spacing between logo and text */
+    position: sticky;
+    top: 0;
+    background-color: $sidebar-light; // Use variable instead of hardcoded white
+    z-index: 100;
+    padding: 2rem 0;
     display: flex;
-    justify-content: center;
-    margin-bottom: 2rem;
-    padding: 0 0.5rem;
+    justify-content: flex-start;
+    align-items: center;
+    padding-left: 25px;
+    transition: $transition; // Add transition for smooth theme change
+  }
 
-    .logo {
-      transition: $transition;
-      &:hover {
-        transform: scale(1.05) rotateZ(-2deg);
-      }
-    }
+  .logo-container p {
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    font-weight: 600;
+    color: white;
+    color: $text-dark; // Default light theme color
+    transition: $transition; // Add transition for smooth color change
+}
+
+  .sidebar-items {
+    padding: 0 16px;
   }
 
   .section {
@@ -54,7 +82,7 @@ $section-divider: 1px solid rgba($primary-color, 0.1);
 
     &:not(:last-child) {
       border-bottom: $section-divider;
-      padding-bottom: 1.5rem;
+      padding-bottom: 4px;
     }
 
     .section-title {
@@ -80,6 +108,14 @@ $section-divider: 1px solid rgba($primary-color, 0.1);
   .sidebar {
     background-color: $sidebar-dark;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border-right-color: rgba($text-light, 0.1);
+
+    .logo-container {
+      background-color: $sidebar-dark;
+      p {
+        color: $text-light; // White text in dark mode
+      }
+    }
 
     .section {
       &:not(:last-child) {
@@ -98,6 +134,14 @@ $section-divider: 1px solid rgba($primary-color, 0.1);
   .sidebar {
     background-color: $sidebar-dark;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border-right-color: rgba($text-light, 0.1);
+
+    .logo-container {
+      background-color: $sidebar-dark;
+      p {
+        color: $text-light; // White text in dark mode
+      }
+    }
 
     .section {
       &:not(:last-child) {
@@ -116,6 +160,14 @@ $section-divider: 1px solid rgba($primary-color, 0.1);
   .sidebar {
     background-color: $sidebar-light;
     box-shadow: $box-shadow;
+    border-right-color: #e5e7eb;
+
+    .logo-container {
+      background-color: $sidebar-light;
+      p {
+        color: $text-dark; // Black/dark text in light mode
+      }
+    }
 
     .section {
       &:not(:last-child) {
@@ -129,13 +181,19 @@ $section-divider: 1px solid rgba($primary-color, 0.1);
   }
 }
 
-// Animations
+// Animations and responsive design remain the same
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateX(-20px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-// Responsive Design
 @media (max-width: 768px) {
   .sidebar {
     width: 72px;
@@ -151,7 +209,7 @@ $section-divider: 1px solid rgba($primary-color, 0.1);
 
     .section {
       width: 100%;
-      
+
       .section-title {
         display: none;
       }

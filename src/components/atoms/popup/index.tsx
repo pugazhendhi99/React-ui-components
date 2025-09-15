@@ -1,4 +1,4 @@
-
+'use client';
 import { useEffect, useState, MouseEvent } from "react";
 import logo from "../../../../public/logo.svg";
 import { ImageView, Button } from "../../atoms";

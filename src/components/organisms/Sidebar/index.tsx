@@ -23,11 +23,19 @@ export default function Sidebar() {
     <aside className="sidebar">
       {/* Logo Section */}
       <div className="logo-container">
-        <Image className="logo" src={logo} alt="logo" width={180} height={35} />
+
+        
+        <Image className="logo" src={logo} alt="logo" width={30} height={35} />
+        <p>omefy</p>
       </div>
 
       {/* Sidebar Sections */}
-      {sidebarSections.map(renderSidebarSections)}
+      <div className="sidebar-items">
+
+        {sidebarSections.map(renderSidebarSections)}
+
+      </div>
+
     </aside>
   );
 }

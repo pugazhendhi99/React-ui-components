@@ -7,11 +7,19 @@ export interface SidebarItems {
   
 }
 
+// types.ts
+export type Base64File = {
+  file: string;
+  fileName: string;
+};
+
+export type FormValueType = Base64File | Base64File[];
+
 export interface SidebarMenu {
   title: string;
   items: SidebarItems[];
 }
-
+export const REG_REMOVE_EXTENSION = /\.[^/.]+$/
 export const MAX_TABLE_ITEMS = 10
 export const sidebarSections: SidebarMenu[] = [
 

@@ -1,0 +1,91 @@
+.checkbox-container {
+    font-family: inherit;
+    margin-bottom: 1rem;
+
+    .checkbox-group-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        position: relative;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        user-select: none;
+        padding-left: 1.75rem;
+        min-height: 1.25rem;
+
+        &:hover {
+            .checkbox-custom {
+                border-color: #4a90e2;
+            }
+        }
+
+        .checkbox-input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+
+            &:checked ~ .checkbox-custom {
+                background-color: #4a90e2;
+                border-color: #4a90e2;
+
+                &::after {
+                    display: block;
+                }
+            }
+
+            &:disabled ~ .checkbox-custom {
+                background-color: #f0f0f0;
+                border-color: #ddd;
+                cursor: not-allowed;
+            }
+
+            &:disabled:checked ~ .checkbox-custom {
+                background-color: #ddd;
+            }
+
+            &:disabled ~ span {
+                color: #999;
+                cursor: not-allowed;
+            }
+        }
+
+        .checkbox-custom {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+
+            &::after {
+                content: "";
+                position: absolute;
+                display: none;
+                left: 0.45rem;
+                top: 0.25rem;
+                width: 0.3rem;
+                height: 0.6rem;
+                border: solid white;
+                border-width: 0 2px 2px 0;
+                transform: rotate(45deg);
+            }
+        }
+    }
+
+    .checkbox-error {
+        color: #e74c3c;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+}

@@ -1,8 +1,8 @@
 "use client";
 
-import { ChangeEvent, useMemo } from "react";
+import { ChangeEvent } from "react";
 import { ImageView } from "../../atoms/image-view";
-import { DropDownProps, DropdownStyleProps } from "../../../props";
+import { DropDownProps } from "../../../props";
 import  "./styles.scss"; // Adjust the path as necessary
 
 
@@ -41,9 +41,9 @@ export const DropDown = ({
                     {renderedOptions}
                 </select>
                 <label>{label}</label>
-                {!disabled && (
-                    <ImageView src={image || "/path/to/default-arrow.png"} alt="down-arrow" imgSize={16} wrapperClass="icon-wrapper" />
-                )}
+                {/* {!disabled && (
+                    // <ImageView src={image || "/path/to/default-arrow.png"} alt="down-arrow" imgSize={16} wrapperClass="icon-wrapper" />
+                )} */}
             </div>
             {error && <label className="error-text">{error}</label>}
         </div>

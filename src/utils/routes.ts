@@ -16,7 +16,7 @@ export const ROUTES = {
       ANNOUNCEMENT: '/admin/connection/Announcement',
       MEETINGS: '/admin/connection/Meetings',
       ADMIN_FORUM: '/admin/connection/Admin-Forum',
-      SOS: '/admin/connection/Sos',
+      SOS: '/admin/connection/SOS',
     },
     READINGS: {
       DIESEL_TANK: '/admin/readings/Diesel-Tank',

@@ -1,40 +1,252 @@
-// Define color variables
-$primary-color: #007bff;
-$secondary-color: #0056b3;
-$text-color: #ffffff;
-$bg-color: #1e1e2f;
+// styles.scss for DieselTank component
 
 .homepage-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: all 0.3s ease;
+
+  &.dark-mode {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+  }
+}
+
+.homepage-title {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  padding-bottom: 1rem;
+
+  .dark-mode & {
+    background: linear-gradient(135deg, #3498db, #f1c40f);
+  }
+
+  &::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #e74c3c);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+}
+
+.homepage-text {
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  text-align: center;
+
+  .dark-mode & {
+    color: #ecf0f1;
+  }
+}
+
+// Enhanced RadioButton styles that will work with your component
+.flex-column {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.radio-box-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #2c3e50;
+  font-size: 1rem;
+
+  .dark-mode & {
+    color: #ecf0f1;
+  }
+}
+
+// Custom radio button styles
+label {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background-color: $bg-color;
-  color: $text-color;
-  text-align: center;
-  padding: 20px;
+  gap: 0.75rem;
+  position: relative;
+  padding-left: 2rem;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #2c3e50;
+  user-select: none;
+  transition: all 0.2s ease;
 
-  .homepage-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+  .dark-mode & {
+    color: #ecf0f1;
+  }
 
-    &:hover {
-      transform: scale(1.1);
-      color: $primary-color;
+  input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
+
+  .checkmark {
+    position: absolute;
+    left: 0;
+    height: 1.5rem;
+    width: 1.5rem;
+    background-color: #fff;
+    border: 2px solid #3498db;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+
+    .dark-mode & {
+      background-color: #34495e;
+      border-color: #3498db;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      display: none;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      background: #3498db;
+
+      .dark-mode & {
+        background: #f1c40f;
+      }
     }
   }
 
-  .homepage-text {
-    font-size: 1.2rem;
-    opacity: 0.8;
-    transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+  &:hover {
+    color: #3498db;
 
-    &:hover {
-      opacity: 1;
-      letter-spacing: 1px;
+    .dark-mode & {
+      color: #f1c40f;
     }
+
+    .checkmark {
+      border-color: #e74c3c;
+      transform: scale(1.05);
+
+      .dark-mode & {
+        border-color: #f1c40f;
+      }
+    }
+  }
+
+  input:checked ~ .checkmark {
+    background-color: #fff;
+    border-color: #e74c3c;
+
+    .dark-mode & {
+      background-color: #34495e;
+      border-color: #f1c40f;
+    }
+
+    &::after {
+      display: block;
+      animation: radioSelect 0.3s ease;
+    }
+  }
+
+  input:focus-visible ~ .checkmark {
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.4);
+    outline: none;
+
+    .dark-mode & {
+      box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.4);
+    }
+  }
+}
+
+.error-text {
+  color: #e74c3c;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+
+  .dark-mode & {
+    color: #ff6b6b;
+  }
+}
+
+// Selection display style
+.homepage-container p:last-child {
+  text-align: center;
+  padding: 1rem;
+  background-color: rgba(52, 152, 219, 0.1);
+  border-radius: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-top: 2rem;
+  transition: all 0.3s ease;
+
+  .dark-mode & {
+    background-color: rgba(241, 196, 15, 0.1);
+    color: #ecf0f1;
+  }
+
+  &.active-selection {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: #27ae60;
+    animation: pulse 1.5s infinite;
+
+    .dark-mode & {
+      background-color: rgba(46, 204, 113, 0.3);
+    }
+  }
+}
+
+// Animations
+@keyframes radioSelect {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .homepage-container {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .homepage-title {
+    font-size: 2rem;
+  }
+
+  .homepage-text {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .homepage-container {
+    padding: 1rem;
+  }
+
+  .homepage-title {
+    font-size: 1.75rem;
   }
 }

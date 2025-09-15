@@ -1,0 +1,113 @@
+.radio-button {
+    &-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  
+    &-label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+    }
+  
+    &-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      padding-left: 1.75rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      user-select: none;
+      height: 1.5rem;
+  
+      input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+      }
+  
+      .radio-checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 1.25rem;
+        width: 1.25rem;
+        background-color: var(--background-primary);
+        border: 1px solid var(--border-primary);
+        border-radius: 50%;
+        transition: all 0.2s ease;
+  
+        &:after {
+          content: "";
+          position: absolute;
+          display: none;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 0.75rem;
+          height: 0.75rem;
+          border-radius: 50%;
+          background: var(--primary-main);
+        }
+      }
+  
+      &:hover input ~ .radio-checkmark {
+        border-color: var(--primary-main);
+      }
+  
+      input:checked ~ .radio-checkmark {
+        border-color: var(--primary-main);
+  
+        &:after {
+          display: block;
+        }
+      }
+  
+      input:focus-visible ~ .radio-checkmark {
+        outline: 2px solid var(--primary-light);
+        outline-offset: 2px;
+      }
+    }
+  
+    &-error {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--error-main);
+    }
+  
+    /* Dark Mode Styles */
+    &.dark-mode {
+      .radio-button-label,
+      .radio-button-option {
+        color: var(--text-primary-dark);
+      }
+  
+      .radio-checkmark {
+        background-color: var(--background-primary-dark);
+        border-color: var(--border-primary-dark);
+      }
+  
+      .radio-button-option:hover input ~ .radio-checkmark {
+        border-color: var(--primary-main-dark);
+      }
+  
+      input:checked ~ .radio-checkmark {
+        border-color: var(--primary-main-dark);
+  
+        &:after {
+          background: var(--primary-main-dark);
+        }
+      }
+  
+      .radio-button-error {
+        color: var(--error-main-dark);
+      }
+    }
+  }

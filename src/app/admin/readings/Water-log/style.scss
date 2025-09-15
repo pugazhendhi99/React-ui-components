@@ -1,40 +1,277 @@
-// Define color variables
-$primary-color: #007bff;
-$secondary-color: #0056b3;
-$text-color: #ffffff;
-$bg-color: #1e1e2f;
+// =====================
+// Theme Definitions
+// =====================
+$themes: (
+  light: (
+    primary-color: #4CAF50,
+    background: #f9f9f9,
+    surface: #ffffff,
+    text-color: #333333,
+    text-light: #666666,
+    border-color: #dddddd,
+    error-color: #f44336,
+    disabled-color: #cccccc,
+    shadow: 0 2px 10px rgba(0, 0, 0, 0.1)
+  ),
+  // dark: (
+  //   primary-color: #81C784,
+  //   background: #121212,
+  //   surface: #1E1E1E,
+  //   text-color: #E0E0E0,
+  //   text-light: #9E9E9E,
+  //   border-color: #424242,
+  //   error-color: #EF5350,
+  //   disabled-color: #616161,
+  //   shadow: 0 2px 10px rgba(0, 0, 0, 0.3)
+  // ),
+  ocean: (
+    primary-color: #00ACC1,
+    background: #E1F5FE,
+    surface: #B3E5FC,
+    text-color: #006064,
+    text-light: #00838F,
+    border-color: #4DD0E1,
+    error-color: #EF5350,
+    disabled-color: #B2EBF2,
+    shadow: 0 2px 10px rgba(0, 149, 167, 0.2)
+  )
+);
 
-.homepage-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background-color: $bg-color;
-  color: $text-color;
-  text-align: center;
-  padding: 20px;
+// =====================
+// Theme Mixins
+// =====================
+@mixin theme-property($property, $key, $additional: null) {
+  @each $theme-name, $theme in $themes {
+    .theme-#{$theme-name} & {
+      #{$property}: map-get($theme, $key) #{$additional};
+    }
+  }
+}
 
-  .homepage-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+@mixin theme-box-shadow-focus {
+  @each $theme-name, $theme in $themes {
+    .theme-#{$theme-name} & {
+      box-shadow: 0 0 0 2px rgba(map-get($theme, 'primary-color'), 0.2);
+    }
+  }
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+
+// =====================
+// Submit Button Styles
+// =====================
+.group-form {
+  &__submit {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    margin: 1.5rem auto 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    @include theme-property(background-color, primary-color);
+    @include theme-property(box-shadow, shadow);
+
+    // Ripple effect
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+
+    &:focus:not(:active)::after {
+      animation: ripple 0.6s ease-out;
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(20, 20);
+        opacity: 0;
+      }
+    }
 
     &:hover {
-      transform: scale(1.1);
-      color: $primary-color;
+      transform: translateY(-2px);
+      @include theme-property(box-shadow, shadow, 0 4px 12px);
+      filter: brightness(1.05);
+    }
+
+    &:active {
+      transform: translateY(0);
+      filter: brightness(0.95);
+    }
+
+    &:disabled {
+      transform: none !important;
+      filter: grayscale(0.8) !important;
+      @include theme-property(background-color, disabled-color);
+      cursor: not-allowed;
+      box-shadow: none !important;
+    }
+
+    // Theme-specific adjustments
+    .theme-light & {
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    }
+
+    // .theme-dark & {
+    //   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    // }
+
+    .theme-ocean & {
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+// =====================
+// Group Form Component
+// =====================
+.group-form {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  @include theme-property(border, border-color, 1px solid);
+  @include theme-property(background-color, surface);
+  @include theme-property(box-shadow, shadow);
+
+  &__theme-switcher {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 15px;
+    margin-top: -12px;
+    justify-content: flex-end;
+
+    &-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+
+      &--light {
+        background: #f9f9f9;
+        border-color: #dddddd;
+      }
+
+      // &--dark {
+      //   background: #121212;
+      //   border-color: #424242;
+      // }
+
+      &--ocean {
+        background: #E1F5FE;
+        border-color: #4DD0E1;
+      }
     }
   }
 
-  .homepage-text {
-    font-size: 1.2rem;
-    opacity: 0.8;
-    transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+  &__title {
+    margin-bottom: 10px;
+    margin-top: -10px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    @include theme-property(color, primary-color);
+  }
+
+  &__elements {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__element {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    @include theme-property(color, text-color);
+  }
+
+  &__input {
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 1rem;
+    @include theme-property(border, border-color, 1px solid);
+    @include theme-property(background-color, surface);
+    @include theme-property(color, text-color);
+
+    &:focus {
+      outline: none;
+      @include theme-property(border-color, primary-color);
+      @include theme-box-shadow-focus;
+    }
+  }
+
+  &__textarea {
+    @extend .group-form__input;
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  &__checkbox {
+    margin-right: 0.5rem;
+    @include theme-property(accent-color, primary-color); // May not work in all browsers
+  }
+
+  &__submit {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    margin-top: 12px;
+
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: white;
+    @include theme-property(background-color, primary-color);
 
     &:hover {
-      opacity: 1;
-      letter-spacing: 1px;
+      filter: brightness(90%);
+    }
+
+    &:disabled {
+      @include theme-property(background-color, disabled-color);
+      cursor: not-allowed;
     }
   }
 }

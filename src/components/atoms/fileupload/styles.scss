@@ -1,0 +1,45 @@
+.file-upload-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.file-upload-container {
+  border: 2px dashed #ccc;
+  padding: 20px;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+  text-align: center;
+
+  &.dragging {
+    border-color: #0070f3;
+    background-color: #f0f8ff;
+  }
+
+  .file-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .upload-text {
+      margin: 4px 0;
+    }
+  }
+}
+
+.error-text {
+  color: red;
+  margin-top: 8px;
+  font-size: 12px;
+}

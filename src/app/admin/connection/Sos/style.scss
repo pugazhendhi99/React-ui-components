@@ -1,40 +1,174 @@
-// Define color variables
-$primary-color: #007bff;
-$secondary-color: #0056b3;
-$text-color: #ffffff;
-$bg-color: #1e1e2f;
+.upload-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-.homepage-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background-color: $bg-color;
-  color: $text-color;
-  text-align: center;
-  padding: 20px;
+  h1 {
+    color: #2c3e50;
+    font-size: 20px;
+    margin-bottom: 1rem;
+    
+  }
 
-  .homepage-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+  .file-requirements {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .divider {
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 1.5rem 0;
+  }
+
+  .drop-zone {
+    border: 2px dashed #bdc3c7;
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    text-align: center;
+    background-color: white;
+    margin-bottom: 1.5rem;
+    transition: all 0.2s ease;
 
     &:hover {
-      transform: scale(1.1);
-      color: $primary-color;
+      border-color: #3498db;
+      background-color: #f0f8ff;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    label {
+      cursor: pointer;
+      p {
+        margin: 0.5rem 0;
+        color: #7f8c8d;
+        font-size: 0.95rem;
+      }
     }
   }
 
-  .homepage-text {
-    font-size: 1.2rem;
-    opacity: 0.8;
-    transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+  .error-message {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin: 1rem 0;
+    text-align: center;
+  }
 
-    &:hover {
-      opacity: 1;
-      letter-spacing: 1px;
+  .uploaded-files-section {
+    h1 {
+      font-size: 20px;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+
+    .no-files {
+      color: #7f8c8d;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .scroll-container {
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 8px;
+
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background-color: #bdc3c7;
+        border-radius: 3px;
+      }
+    }
+
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      padding: 4px;
+
+      .file-item {
+        position: relative;
+        height: 200px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        overflow: hidden;
+        background: white;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .file-info {
+          position: relative;
+          height: 100%;
+          
+          .file-size {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            z-index: 1;
+          }
+        }
+
+        .delete-btn {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          width: 24px;
+          height: 24px;
+          background: rgba(0, 0, 0, 0.5);
+          color: white;
+          border: none;
+          border-radius: 50%;
+          font-size: 1.2rem;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          transition: all 0.2s;
+
+          &:hover {
+            background: rgba(255, 0, 0, 0.7);
+            transform: scale(1.1);
+          }
+        }
+
+        .doc-file {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 1rem;
+          text-align: center;
+
+          span {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+          }
+
+          p {
+            margin: 0;
+            font-size: 0.85rem;
+            word-break: break-word;
+            color: #2c3e50;
+          }
+        }
+      }
     }
   }
 }

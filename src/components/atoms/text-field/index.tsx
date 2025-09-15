@@ -1,3 +1,4 @@
+'use client';
 import React, { ChangeEvent, useState } from "react";
 import { ImageView, Button } from "../../atoms";
 import { TextFieldProps } from "../../../props";

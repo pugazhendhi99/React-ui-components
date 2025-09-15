@@ -1,8 +1,8 @@
-// Define color variables
-$primary-color: #007bff;
-$secondary-color: #0056b3;
-$text-color: #ffffff;
-$bg-color: #1e1e2f;
+// // Define color variables
+// $primary-color: #007bff;
+// $secondary-color: #0056b3;
+// $text-color: #ffffff;
+// $bg-color: #1e1e2f;
 
 .homepage-container {
   display: flex;
@@ -10,31 +10,32 @@ $bg-color: #1e1e2f;
   align-items: center;
   justify-content: center;
   height: 100vh;
-  background-color: $bg-color;
-  color: $text-color;
+  background-color: white;
+  color:black;
   text-align: center;
   padding: 20px;
-
-  .homepage-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
-
-    &:hover {
-      transform: scale(1.1);
-      color: $primary-color;
-    }
-  }
-
-  .homepage-text {
-    font-size: 1.2rem;
-    opacity: 0.8;
-    transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
-
-    &:hover {
-      opacity: 1;
-      letter-spacing: 1px;
-    }
-  }
 }
+
+//   .homepage-title {
+//     font-size: 2.5rem;
+//     font-weight: bold;
+//     margin-bottom: 10px;
+//     transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+
+//     &:hover {
+//       transform: scale(1.1);
+//       color: $primary-color;
+//     }
+//   }
+
+//   .homepage-text {
+//     font-size: 1.2rem;
+//     opacity: 0.8;
+//     transition: opacity 0.3s ease-in-out, letter-spacing 0.3s ease-in-out;
+
+//     &:hover {
+//       opacity: 1;
+//       letter-spacing: 1px;
+//     }
+//   }
+// }

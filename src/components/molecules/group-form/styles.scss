@@ -1,0 +1,59 @@
+.group-form {
+  padding: 24px;
+  border-radius: 12px;
+  background-color: var(--form-bg, #fff);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+  h5 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary, #222);
+  }
+
+  .brand-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .dual-element {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .single-element {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .disabled-element {
+    color: var(--text-disabled, #aaa) !important;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  @media screen and (max-width: 768px) {
+    margin-left: 16px;
+    padding: 16px;
+
+    .brand-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0;
+    }
+
+    .single-element {
+      grid-column: span 1;
+    }
+
+    h5 {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+  }
+}

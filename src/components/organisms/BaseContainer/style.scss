@@ -1,11 +1,11 @@
-.base-container{
+.base-container {
     display: flex;
     width: 100vw;
     height: 100vh;
-    overflow: hidden;
-   
-}
-
-.main-content{
+    overflow: hidden; /* keeps full-page layout */
+  }
+  
+  .main-content {
     width: 80%;
-}
+  }
+  

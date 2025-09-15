@@ -33,7 +33,7 @@ const Polls = () => {
         <h2 className="card-title">Select Meeting Time</h2>
 
         <div className="form-group">
-          <label className="form-label">Meeting Date & Time</label>
+          {/* <label className="form-label">Meeting Date & Time</label> */}
           <DateTimePicker
             name="meetingTime"
             label="Meeting Time"
